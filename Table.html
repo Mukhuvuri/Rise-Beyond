@@ -1,0 +1,116 @@
+<html>
+<head>
+<title>RISE BEYOND - Home </title>
+<style>
+#logTable tr:nth-child(1),
+#logTable tr:nth-child(2),
+#logTable tr:nth-child(3) {
+    background-color: #d4edda !important;
+    border-left: 5px solid #28a745;
+}
+#logTable tr:nth-last-child(-n+2) {
+    background-color: #f8d7da !important;
+    border-left: 5px solid #dc3545;
+}
+
+</style>
+</head>
+<body style="margin: 0; font-family: Arial; background-color: #f2f2f2;">
+<header style="display: flex; justify-content: space-between; align-items:center;  background-color: #0A1A3A; color:white; padding:10px 20px;">
+<div style="display: flex; align-items: center; gap:10px;">
+<img src="Rise Beyond FC.jpg" alt="Rise Beyond FC" width="60px" height="60px" style="border-radius: 50%;">
+<h1 style="margin: 0; font-size: 24px;"> RISE BEYOND FC<h1>
+</div>
+<!-- MENU TOP RIGHT -->
+<nav style="text-align: right;">
+<a href="Fixtures.html"><button>Previous</button></a>
+</nav>
+</header>
+<h3 style="text-align: center;">LEAGUE LOG TABLE 2026/2027</h3>
+<table id="logTable" style="margin: auto; width: 90%; border-collapse: collapse; text-align: center; background-color: white;">
+<tr style="background-color: #0A1A3A; color: white;">
+    <th style="padding: 10px;">Pos</th>
+    <th style="text-align: left; padding: 10px;">Team</th>
+    <th style="padding: 10px;">P</th>
+    <th style="padding: 10px;">W</th>
+    <th style="padding: 10px;">D</th>
+    <th style="padding: 10px;">L</th>
+    <th style="padding: 10px;">GF</th>
+    <th style="padding: 10px;">GA</th>
+    <th style="padding: 10px;">GD</th>
+    <th style="padding: 10px;">Pts</th>
+</tr>
+<tbody id="logBody"></tbody>
+</table>
+<div style="margin: 15px auto; width:90%; font-family: Arial; font-size: 14px; display: flex; gap: 20px; flex-wrap: wrap;">
+    <span style="display: flex; align-items: center; gap: 8px; ">
+        <span style="width: 20px; height: 20px; background: #d4edda; border-left: 15px solid #28a745; display: inline-block;"></span>
+        Top 2 - Play offs
+    </span>
+    <span style="display: flex; align-items: center; gap: 8px;">
+        <span style="width:20px; height: 20px; background:#f8d7da; border-left:5px solid #dc3545; display: inline-block;"></span>
+        Bottom 2 - Relegation
+    </span>
+</div>
+
+<script>
+    let teams = [
+        { name: "Ocean Stars FC", played: 9, won: 8, drawn: 1, lost: 0, gf:22, ga: 6,},
+        { name: "Manyeleti Buffaloes FC", played: 8, won: 4, drawn: 2, lost: 2, gf:10, ga: 4},
+        { name: "Small Chiefs FC", played: 8, won: 5, drawn: 1, lost: 2, gf:19, ga: 11},
+        { name: "Rise Beyond FC", played: 9, won: 3, drawn: 2, lost: 4, gf:11, ga: 12},
+        { name: "Napoli FC", played: 8, won: 3, drawn: 4, lost: 1, gf:11, ga: 4},
+        { name: "Tameka FC", played: 9, won: 3, drawn: 1, lost: 5, gf:8, ga: 17},
+        { name: "Black Pirates FC", played: 9, won: 3, drawn: 3, lost: 3, gf:15, ga: 13},
+        { name: "Gottenburg FC", played: 8, won: 5, drawn: 1, lost: 2, gf:15, ga: 9},
+        { name: "Tlhavekisa FC", played: 7, won: 3, drawn: 3, lost: 1, gf:11, ga: 10},
+        { name: "Green Mamba FC", played: 9, won: 4, drawn: 0, lost: 5, gf:16, ga: 18},
+        { name: "Nkomondo Warriors FC", played: 9, won: 2, drawn: 2, lost: 5, gf:8, ga: 14},
+        { name: "Majaha ya Vuxa", played: 9, won: 1, drawn: 3, lost: 5, gf:3, ga: 13},
+        { name: "Happy Boys junior FC", played: 8, won: 1, drawn: 1, lost: 6, gf:6, ga: 18},
+        { name: "Xikhotana Rising Stars FC", played: 9, won: 0, drawn: 2, lost: 7, gf:2, ga: 22},
+        { name: "Manyeleti Flying Birds FC", played: 8, won: 5, drawn: 3, lost: 0, gf:18, ga: 7},
+		{ name: "Utah Young Stars FC", played: 9, won: 7, drawn: 2, lost: 0, gf:30, ga: 5},
+		{ name: "Green Rovers FC", played: 9, won: 2, drawn: 1, lost: 6, gf:10, ga: 17},
+        { name: "City Kings", played: 7, won: 1, drawn: 0, lost: 6, gf: 8, ga:19}
+    ];
+
+    // 1. CALUCLATE Pts and GD
+    teams.forEach(team => {
+        team.points = (team.won*3)+ team.drawn;
+        team.gd = team.gf - team.ga;
+    });
+
+    //2. SORT by points - biggest first!
+    teams.sort((a, b)=> b.points - a.points);
+
+    //3.BUILD the table
+    let html = "";
+    teams.forEach((team, index) => {
+        let bg = team.name === "Vusoso FC" ? "background-color: #FFF9C4; font-weight: bold;" : "";
+        html += `<tr style="${bg}">
+            <td style="padding: 10px; solid #ddd;">${index + 1}</td>
+            <td style="text-align: left; padding-left: 10px; solid #ddd;">${team.name}</td>
+            <td style="padding: 10px; solid #ddd;">${team.played}</td>
+            <td style="padding: 10px; solid #ddd;">${team.won}</td>
+            <td style="padding: 10px; solid #ddd;">${team.drawn}</td>
+            <td style="padding: 10px; solid #ddd;">${team.lost}</td>
+            <td style="padding: 10px; solid #ddd;">${team.gf}</td>
+            <td style="padding: 10px; solid #ddd;">${team.ga}</td>
+            <td style="padding: 10px; solid #ddd;">${team.gd}</td>
+			<td style="padding: 10px; solid #ddd;">${team.points}</td>
+            </tr>`;
+    });
+
+document.getElementById("logBody").innerHTML = html;
+</script>
+    <div style="position: fixed;top:50%; left:50%; transform:translate(-50%, -50%);opacity: 0.07; pointer-events: none; z-index:9999;">
+        <img src="Rise Beyond FC.jpg" style="width:400px;">
+    </div>
+</body>
+<footer style="background-color: #111; color: white; text-align: center; padding: 20px;">
+<p> &copy; 2026 Rise Beyond FC. All Rights Reserved.</p>
+<p>Follow us: Instargram | TickTok | Whatsapp</p>
+</footer>
+</body>
+</html>
